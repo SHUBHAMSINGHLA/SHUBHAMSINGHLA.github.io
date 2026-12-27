@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubham Singhla</title>
+<title>Shubham Singhla | Engineering</title>
 
 <style>
 * {
@@ -16,55 +16,267 @@
 html, body {
     width: 100%;
     min-height: 100%;
-    background: #F0FAF7;
 }
 
 body {
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow: hidden;
+    background: #F5F7F3;
 }
 
-.background {
+.canvas {
     position: fixed;
     inset: 0;
+    background:
+        radial-gradient(ellipse at 85% 45%,
+        #EAF7F3 0%, transparent 48%),
+        #F5F7F3;
+}
+
+svg {
     width: 100%;
     height: 100%;
-    background: #F0FAF7;
-    overflow: hidden;
+    display: block;
 }
 
-.background::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 48%;
-    height: 100%;
-
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56' viewBox='0 0 64 56'%3E%3Cg fill='none' stroke='%2395CFC0' stroke-width='1' opacity='.55'%3E%3Cpath d='M16 1 L32 10 L32 28 L16 37 L0 28 L0 10 Z M48 1 L64 10 L64 28 L48 37 L32 28 L32 10 Z M16 37 L32 46 L32 64 M48 37 L64 46 L64 64'/%3E%3C/g%3E%3C/svg%3E");
-
-    background-size: 64px 56px;
-    background-repeat: repeat;
-    background-position: right top;
-
-    mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 35%,
-        black
-    );
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 35%,
-        black
-    );
+/* Fine technical drawing */
+.drawing {
+    fill: none;
+    stroke: #A6C9CA;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .52;
 }
+
+.faint {
+    opacity: .22;
+}
+
+.accent {
+    fill: none;
+    stroke: #83C8D0;
+    stroke-width: 1.5;
+    opacity: .65;
+}
+
+.hex {
+    fill: none;
+    stroke: #A5CFCA;
+    stroke-width: 1.1;
+    opacity: .38;
+}
+
+.joint {
+    fill: #F0F8F5;
+    stroke: #91BEC4;
+    stroke-width: 2;
+}
+
 </style>
 </head>
 
 <body>
-    <div class="background"></div>
+
+<div class="canvas">
+
+<svg viewBox="0 0 1440 900"
+     preserveAspectRatio="xMidYMid slice"
+     xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F7FBF9"/>
+        <stop offset="100%" stop-color="#DDECE9"/>
+    </linearGradient>
+
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#D9EFEB" stop-opacity=".5"/>
+    </linearGradient>
+</defs>
+
+<!-- Right-side soft atmosphere -->
+<rect x="700" y="0" width="740" height="900"
+      fill="url(#fade)" opacity=".35"/>
+
+<!-- Top-left technical corner -->
+<g class="drawing">
+    <path d="M35 30 H180 L210 60 H270"/>
+    <path d="M35 30 V160 L60 185"/>
+    <path d="M48 42 V145"/>
+    <circle cx="270" cy="60" r="3"/>
+    <path d="M35 190 V240"/>
+    <path d="M25 240 H45"/>
+</g>
+
+<!-- Top-right honeycomb -->
+<g class="hex">
+    <path d="M1180 30 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+    <path d="M1244 30 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+    <path d="M1308 30 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+    <path d="M1212 85 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+    <path d="M1276 85 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+    <path d="M1340 85 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+    <path d="M1244 140 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+    <path d="M1308 140 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+    <path d="M1372 140 l32 -18 32 18 v37 l-32 18 -32 -18z"/>
+</g>
+
+<!-- Robot arm scanning rings -->
+<g class="drawing faint">
+    <circle cx="1080" cy="330" r="180"/>
+    <circle cx="1080" cy="330" r="158"/>
+    <circle cx="1080" cy="330" r="138"/>
+    <path d="M1080 120 V170 M1080 490 V540"/>
+    <path d="M870 330 H930 M1230 330 H1290"/>
+</g>
+
+<g class="accent">
+    <path d="M1080 125 V175"/>
+    <path d="M1250 330 H1290"/>
+    <circle cx="1080" cy="150" r="3"/>
+</g>
+
+<!-- Robotics platform -->
+<g class="drawing faint">
+    <path d="M820 665 L1120 500 L1430 665 L1125 825 Z"/>
+    <path d="M880 695 L1180 530"/>
+    <path d="M950 730 L1250 565"/>
+    <path d="M1020 765 L1320 600"/>
+    <path d="M1120 500 L1125 825"/>
+    <path d="M820 665 L1430 665"/>
+    <path d="M950 594 L1250 760"/>
+    <path d="M1050 555 L1350 720"/>
+</g>
+
+<!-- Robot base -->
+<g class="drawing">
+    <path d="M1110 650 L1190 610 L1290 630 L1210 672 Z"
+          fill="url(#arm)"/>
+    <path d="M1110 650 V685 L1210 708 V672"/>
+    <path d="M1210 672 L1290 630 V663 L1210 708"/>
+    <path d="M1130 622 L1185 595 L1270 615 L1210 644 Z"
+          fill="#EDF7F3"/>
+    <path d="M1140 622 V643 L1210 662 V644"/>
+    <path d="M1210 644 L1270 615 V638 L1210 662"/>
+</g>
+
+<!-- Robot arm -->
+<g class="drawing">
+
+    <!-- Rear arm segment -->
+    <path d="M1190 610 L1245 425
+             Q1255 393 1230 373
+             L1090 260
+             Q1060 237 1038 265
+             L940 342"
+          stroke-width="30"/>
+
+    <path d="M1190 610 L1245 425
+             Q1255 393 1230 373
+             L1090 260
+             Q1060 237 1038 265
+             L940 342"
+          stroke="url(#arm)" stroke-width="24"/>
+
+    <!-- Arm highlights -->
+    <path d="M1200 600 L1250 423 L1087 257 L940 342"
+          stroke="#B7D3D2" stroke-width="2"/>
+
+    <!-- Main arm links -->
+    <path d="M1190 610 L1245 425"
+          stroke-width="2"/>
+    <path d="M1245 425 L1090 260"
+          stroke-width="2"/>
+    <path d="M1090 260 L940 342"
+          stroke-width="2"/>
+
+    <!-- Joint at base -->
+    <circle class="joint" cx="1190" cy="610" r="43"/>
+    <circle class="joint" cx="1190" cy="610" r="27"/>
+    <circle cx="1190" cy="610" r="10" fill="#DDEBE8"/>
+
+    <!-- Elbow -->
+    <circle class="joint" cx="1245" cy="425" r="37"/>
+    <circle class="joint" cx="1245" cy="425" r="23"/>
+    <circle cx="1245" cy="425" r="9" fill="#DDEBE8"/>
+
+    <!-- Upper joint -->
+    <circle class="joint" cx="1090" cy="260" r="39"/>
+    <circle class="joint" cx="1090" cy="260" r="24"/>
+    <circle cx="1090" cy="260" r="9" fill="#DDEBE8"/>
+
+    <!-- Wrist joint -->
+    <circle class="joint" cx="940" cy="342" r="25"/>
+    <circle class="joint" cx="940" cy="342" r="14"/>
+
+    <!-- Gripper wrist -->
+    <path d="M940 342 L908 387 L920 408 L951 367 Z"
+          fill="url(#arm)"/>
+    <path d="M908 387 L920 408 L951 367"
+          stroke-width="2"/>
+
+    <!-- Robotic fingers -->
+    <path d="M915 401 L895 443 L903 449 L930 414"/>
+    <path d="M943 388 L953 426 L947 432 L927 407"/>
+    <path d="M895 443 L888 455 L903 449"/>
+    <path d="M953 426 L960 438 L947 432"/>
+
+</g>
+
+<!-- Small technical measurements -->
+<g class="drawing faint">
+    <path d="M1030 190 L1050 170 L1070 190"/>
+    <path d="M1030 190 L1010 210"/>
+    <path d="M1300 320 H1370"/>
+    <path d="M1335 300 V350"/>
+    <circle cx="1335" cy="325" r="8"/>
+    <path d="M970 510 L990 490 L1010 510"/>
+</g>
+
+<!-- Gear in lower left -->
+<g transform="translate(75 700)">
+    <g class="drawing faint">
+        <circle r="95"/>
+        <circle r="68"/>
+        <circle r="45"/>
+        <circle r="25"/>
+        <path d="M-12 -102 H12 V-83 H-12 Z"/>
+        <path d="M-12 83 H12 V102 H-12 Z"/>
+        <path d="M-102 -12 H-83 V12 H-102 Z"/>
+        <path d="M83 -12 H102 V12 H83 Z"/>
+        <path d="M-80 -80 L-63 -63 L-76 -50 L-93 -67 Z"/>
+        <path d="M80 -80 L63 -63 L76 -50 L93 -67 Z"/>
+        <path d="M-80 80 L-63 63 L-76 50 L-93 67 Z"/>
+        <path d="M80 80 L63 63 L76 50 L93 67 Z"/>
+    </g>
+    <circle r="8" fill="#A6CED0" opacity=".5"/>
+</g>
+
+<!-- Floor grid -->
+<g class="drawing faint">
+    <path d="M0 770 L720 600 L1440 770"/>
+    <path d="M0 810 L720 640 L1440 810"/>
+    <path d="M0 850 L720 680 L1440 850"/>
+    <path d="M200 900 L750 650"/>
+    <path d="M450 900 L900 650"/>
+    <path d="M700 900 L1050 650"/>
+    <path d="M950 900 L1200 650"/>
+    <path d="M1200 900 L1350 650"/>
+</g>
+
+<!-- Bottom technical corners -->
+<g class="drawing">
+    <path d="M0 860 H280 L305 875 H400"/>
+    <path d="M1440 720 L1390 750 V840 L1350 880 H1200"/>
+    <path d="M1440 880 H1120"/>
+    <circle cx="305" cy="875" r="3"/>
+    <circle cx="1120" cy="880" r="3"/>
+</g>
+
+</svg>
+</div>
+
 </body>
 </html>
